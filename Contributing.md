@@ -82,3 +82,7 @@ Tests are run using the following npm scripts:
 - `npm run test-debug`: This will run unit tests with `--inspect-brk`, this can then be automatically debugged using [VS Code auto attach](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach-feature) or manually attached to by a debugger
 - `npm run test-coverage`: This will run all unit tests and produce a coverage report
 - `npm run lint`: This will run the linter only
+
+## Third party dependencies
+
+We prefer to not include any non-dev third party dependencies in order to keep our code minimal, performant and secure. If you plan on adding a dependency on a third party library it's a good idea to discuss the need in an issue with the maintainers first.
