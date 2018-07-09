@@ -1,4 +1,4 @@
-## Development and Contribution
+## Contributing
 
 Xterm.js is maintained by several core team members, but we would love to receive contributions from everyone!
 
