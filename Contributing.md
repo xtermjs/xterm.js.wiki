@@ -6,7 +6,7 @@ To contribute either code, documentation or issues to xterm.js please read the [
 
 The xterm.js repo contains a barebones demo implementation, designed for the development and evaluation of the library only. Note that exposing the demo to the public as is would introduce security risks for the host.
 
-Below you can find instructions on how to run the demo on different platforms.
+Below you can find instructions on how to run the demo on different platforms. We recommend using [Yarn](https://yarnpkg.com/lang/en/) to make sure the dependencies are installed correctly but npm should work most of the time.
 
 ### SourceLair
 
@@ -41,7 +41,7 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo. If you prefer
 First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
 
 ```
-npm install
+yarn
 foreman start  # Replace foreman with "honcho", "forego" etc. depending on your runner
 ```
 
@@ -52,9 +52,9 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo.
 First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
 
 ```
-npm install
-npm start      # Run this in its own terminal
-npm run watch  # Run this in its own terminal
+yarn
+yarn start      # Run this in its own terminal
+yarn run watch  # Run this in its own terminal
 ```
 
 Then open http://0.0.0.0:3000 in a web browser to access the demo.
@@ -64,9 +64,9 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo.
 First, ensure [node-gyp](https://github.com/nodejs/node-gyp) is installed and configured correctly, then run the following commands in your terminal:
 
 ```
-npm install
-npm start      # Run this in its own terminal
-npm run watch  # Run this in its own terminal
+yarn
+yarn start      # Run this in its own terminal
+yarn run watch  # Run this in its own terminal
 ```
 
 Then open http://127.0.0.1:3000 in a web browser to access the demo.
@@ -77,11 +77,11 @@ Then open http://127.0.0.1:3000 in a web browser to access the demo.
 
 Tests are run using the following npm scripts:
 
-- `npm test`: This will run both unit tests and the linter
-- `npm run test-suite <file>`: This will run all tests within a particular file, &lt;file&gt; is the test file name excluding the extension (eg. "Linkifier.test")
-- `npm run test-debug`: This will run unit tests with `--inspect-brk`, this can then be automatically debugged using [VS Code auto attach](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach-feature) or manually attached to by a debugger
-- `npm run test-coverage`: This will run all unit tests and produce a coverage report
-- `npm run lint`: This will run the linter only
+- `yarn test`: This will run both unit tests and the linter
+- `yarn test-suite <file>`: This will run all tests within a particular file, &lt;file&gt; is the test file name excluding the extension (eg. "Linkifier.test")
+- `yarn test-debug`: This will run unit tests with `--inspect-brk`, this can then be automatically debugged using [VS Code auto attach](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach-feature) or manually attached to by a debugger
+- `yarn test-coverage`: This will run all unit tests and produce a coverage report
+- `yarn lint`: This will run the linter only
 
 ## Enabling debug mode
 
