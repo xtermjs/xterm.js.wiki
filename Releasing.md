@@ -14,7 +14,7 @@ As the date approaches the release notes need to be created. Here are the steps 
 5. Go through each of the PRs and make a line item under the heading that makes the most sense, use this format:
 
    > - <Description> (#issue) via @author
-6. Go through the release and merge similar issues where it makes sense (typically do this for internal improvements as they're not as important for end users, or for PRs which were done as a series, for example:
+6. Go through the release and merge similar issues where it makes sense. Typically do this for internal improvements as they're not as important for end users, or for PRs which were done as a series, for example:
 
    > - <Description> (#issue1, #issue2) via @author1, @author2
 
