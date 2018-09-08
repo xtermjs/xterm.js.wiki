@@ -28,4 +28,4 @@ After publishing the build can be verified easily using the [electron example](h
 
 ## Branching off
 
-Once the release is done, branch off `release/<major>.<minor>` (eg `release/3.5`) and push to [xtermjs/xterm.js](https://github.com/xtermjs/xterm.js).
+Once the release is done (or shortly before to unblock `master`), branch off `release/<major>.<minor>` (eg `release/3.5`) and push to [xtermjs/xterm.js](https://github.com/xtermjs/xterm.js). This branch is temporary and should be deleted once no more released are expected for that minor version.
