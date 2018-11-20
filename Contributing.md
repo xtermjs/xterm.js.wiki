@@ -1,6 +1,6 @@
 Xterm.js is maintained by several core team members, but we would love to receive contributions from everyone!
 
-To contribute either code, documentation or issues to xterm.js please read the [Contributing document](CONTRIBUTING.md) beforehand. All you need to contribute is an editor that supports JavaScript/TypeScript, a browser. You will need Node.js installed locally to get all the features working in the demo.
+To contribute either code, documentation or issues to xterm.js please read the [Contributing document](https://github.com/xtermjs/xterm.js/blob/master/CONTRIBUTING.md) beforehand. All you need to contribute is an editor that supports JavaScript/TypeScript, a browser. You will need Node.js installed locally to get all the features working in the demo.
 
 ## Running the Demo
 
