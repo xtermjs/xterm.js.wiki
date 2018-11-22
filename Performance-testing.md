@@ -28,3 +28,15 @@ And this _above_ the event emit call:
 ```ts
 (<any>window).frames.push(performance.now() - startTime);
 ```
+
+Now compile and run the demo, get the terminal into the state before you run a command and run this in the devtools console:
+
+```
+window.frames = [];
+```
+
+Now run the command in the terminal and generate a report with:
+
+```
+window.report();
+```
