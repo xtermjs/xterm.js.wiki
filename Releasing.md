@@ -25,7 +25,3 @@ TODO@paris
 ## Verifying after publish
 
 After publishing the build can be verified easily using the [electron example](https://github.com/Microsoft/node-pty/tree/master/examples/electron) in node-pty. Just clone that, update the dependency and run the project.
-
-## Branching off
-
-Once the release is done (or shortly before to unblock `master`), branch off `release/<major>.<minor>` (eg `release/3.5`) and push to [xtermjs/xterm.js](https://github.com/xtermjs/xterm.js). This branch is temporary and should be deleted once no more released are expected for that minor version.
