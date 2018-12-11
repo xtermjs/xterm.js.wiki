@@ -18,15 +18,24 @@ As the date approaches the release notes need to be created. Here are the steps 
 
    > - <Description> (#issue1, #issue2) via @author1, @author2
 
-## Publishing to npm
+## Publishing the release
+
+First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) through the GitHub UI, this will give a signed commit.
+
+Then publish the release to npm:
 
 ```bash
+# Pull in version change commit
+git pull
+
 # Build to dist/
 BUILD_DIR=dist npm run build
 
 # Publish the release
 npm publish
 ```
+
+Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), you can let GitHub create the version tag.
 
 ## Verifying after publish
 
