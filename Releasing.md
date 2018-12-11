@@ -20,8 +20,36 @@ As the date approaches the release notes need to be created. Here are the steps 
 
 ## Publishing to npm
 
-TODO@paris
+```bash
+# Build to dist/
+BUILD_DIR=dist npm run build
+
+# Publish the release
+npm publish
+```
 
 ## Verifying after publish
 
 After publishing the build can be verified easily using the [electron example](https://github.com/Microsoft/node-pty/tree/master/examples/electron) in node-pty. Just clone that, update the dependency and run the project.
+
+## Patch releases
+
+In order to do a patch release you will need to checkout the released tag that you're releasing from:
+
+```bash
+git checkout 3.9.0
+```
+
+Then branch that off:
+
+```bash
+git checkout -b release/3.9
+```
+
+Cherry pick changes that have already landed in master to that branch:
+
+```bash
+git cherry-pick <commit sha>
+```
+
+Then push the branch and release as normal. Once the release has been tagged the branch can be deleted safely.
