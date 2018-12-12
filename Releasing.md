@@ -61,4 +61,4 @@ Cherry pick changes that have already landed in master to that branch:
 git cherry-pick <commit sha>
 ```
 
-Then push the branch and release as normal. Once the release has been tagged the branch can be deleted safely.
+Then push the branch and release as normal. Once the release has been tagged (make sure to change the branch on the GH releases page) the branch can be deleted safely.
