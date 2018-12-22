@@ -37,6 +37,10 @@ npm publish
 
 Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), you can let GitHub create the version tag.
 
+## Website
+
+Every major/minor version the website should also be updated. To do this fork and clone [xtermjs/xtermjs.org](https://github.com/xtermjs/xtermjs.org) then update the docs as described in the readme and do a PR with the changes. Merging the PR will deploy the website.
+
 ## Verifying after publish
 
 After publishing the build can be verified easily using the [electron example](https://github.com/Microsoft/node-pty/tree/master/examples/electron) in node-pty. Just clone that, update the dependency and run the project.
