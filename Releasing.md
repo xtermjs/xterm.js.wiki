@@ -28,6 +28,10 @@ Then publish the release to npm:
 # Pull in version change commit
 git pull
 
+# Clean repo and reinstall deps
+git clean -xfd
+yarn
+
 # Build to dist/
 BUILD_DIR=dist npm run build
 
