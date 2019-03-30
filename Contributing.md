@@ -57,7 +57,7 @@ yarn start      # Run this in its own terminal
 yarn run watch  # Run this in its own terminal
 ```
 
-Then open http://0.0.0.0:3000 in a web browser to access the demo.
+Then open http://127.0.0.1:3000 in a web browser to access the demo.
 
 ### Windows
 
