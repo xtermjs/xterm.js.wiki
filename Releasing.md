@@ -33,7 +33,7 @@ git clean -xfd
 yarn
 
 # Build to dist/
-BUILD_DIR=dist npm run build
+BUILD_DIR=dist yarn build
 
 # Publish the release
 npm publish
