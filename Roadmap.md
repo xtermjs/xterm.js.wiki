@@ -21,6 +21,6 @@ This is a living document that outlines the team's high-level priorities for 201
 
 ## Lowering the maintenance burden
 
-- [ ] Automate the release process https://github.com/Microsoft/vscode/issues/46561
+- [ ] Automate the release process https://github.com/xtermjs/xterm.js/issues/1921
 - [ ] Improve code separation with new layering model https://github.com/xtermjs/xterm.js/issues/1507
 - [ ] Enable TypeScript's `strictNullCheck` feature across the core codebase https://github.com/xtermjs/xterm.js/issues/1319
