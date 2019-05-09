@@ -20,26 +20,9 @@ As the date approaches the release notes need to be created. Here are the steps 
 
 ## Publishing the release
 
-First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) through the GitHub UI, this will give a signed commit.
+First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) and submit a PR. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new version in the publish step.
 
-Then publish the release to npm:
-
-```bash
-# Pull in version change commit
-git pull
-
-# Clean repo and reinstall deps
-git clean -xfd
-yarn
-
-# Build to dist/
-BUILD_DIR=dist yarn build
-
-# Publish the release
-npm publish
-```
-
-Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), you can let GitHub create the version tag.
+Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
 
 ## Website
 
