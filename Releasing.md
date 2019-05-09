@@ -26,7 +26,7 @@ Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), 
 
 ## Website
 
-Every major/minor version the website should also be updated. To do this fork and clone [xtermjs/xtermjs.org](https://github.com/xtermjs/xtermjs.org) then update the docs as described in the readme and do a PR with the changes. Merging the PR will deploy the website.
+For every major and minor version the website should also be updated. To do this fork and clone [xtermjs/xtermjs.org](https://github.com/xtermjs/xtermjs.org) then update the docs as described in the readme and do a PR with the changes. Merging the PR will deploy the website.
 
 ## Verifying after publish
 
