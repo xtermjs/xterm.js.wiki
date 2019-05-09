@@ -20,7 +20,7 @@ As the date approaches the release notes need to be created. Here are the steps 
 
 ## Publishing the release
 
-First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) and submit a PR. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new version in the publish step.
+First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) and submit a PR and make sure CI passes. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new version in the publish step of the `master` branch build.
 
 Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
 
