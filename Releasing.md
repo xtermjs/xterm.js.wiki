@@ -52,4 +52,21 @@ Cherry pick changes that have already landed in master to that branch:
 git cherry-pick <commit sha>
 ```
 
-Then push the branch and release as normal. Once the release has been tagged (make sure to change the branch on the GH releases page) the branch can be deleted safely.
+Update the version in package.json, save and create a new commit for the version:
+
+```bash
+git add .
+git commit -m "v3.9.0"
+```
+
+Push to the remote:
+
+```bash
+git push --set-upstream origin release/3.9
+```
+
+Once the branch is ready, run a manual build with pipelines which should release automatically if the release branch is named correctly:
+
+TODO
+
+Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases) like in normal releases, by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
