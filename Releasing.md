@@ -65,8 +65,6 @@ Push to the remote:
 git push --set-upstream origin release/3.9
 ```
 
-Once the branch is ready, run a manual build with pipelines which should release automatically if the release branch is named correctly:
-
-TODO
+Once the branch is ready, [queue a manual build](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3) setting "Branch" to the branch name (eg. `release/3.9`). This should release automatically if the release branch is named correctly.
 
 Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases) like in normal releases, by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
