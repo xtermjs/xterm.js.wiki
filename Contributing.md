@@ -22,7 +22,7 @@ Xterm.js [provides a pre-built Docker image](https://hub.docker.com/r/xtermjs/xt
 
 To run the just demo (with no editing access). run the following command in your terminal:
 
-```
+```bash
 docker run -p 3000:3000 xtermjs/xterm.js
 ```
 
@@ -30,7 +30,7 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo.
 
 To run the demo and builder in parallel, run the following command in your terminal:
 
-```
+```bash
 docker-compose up
 ```
 
@@ -40,7 +40,7 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo. If you prefer
 
 First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
 
-```
+```bash
 yarn
 foreman start  # Replace foreman with "honcho", "forego" etc. depending on your runner
 ```
@@ -51,7 +51,7 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo.
 
 First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
 
-```
+```bash
 yarn
 yarn start      # Run this in its own terminal
 yarn run watch  # Run this in its own terminal
@@ -63,7 +63,7 @@ Then open http://127.0.0.1:3000 in a web browser to access the demo.
 
 First, ensure [node-gyp](https://github.com/nodejs/node-gyp) is installed and configured correctly, then run the following commands in your terminal:
 
-```
+```bash
 yarn
 yarn start      # Run this in its own terminal
 yarn run watch  # Run this in its own terminal
@@ -72,6 +72,16 @@ yarn run watch  # Run this in its own terminal
 Then open http://127.0.0.1:3000 in a web browser to access the demo.
 
 *Note: Do not use ConEmu, as it seems to break the demo for some reason.*
+
+### Development Container
+
+If you have Docker and VS Code installed you can open an xterm.js development container without needing to install node and the other build dependencies, just install the [Remote Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers), open the folder and then reopen the folder via the notification. Once the window is initialized run the following in the integrated terminal:
+
+```bash
+yarn
+yarn watch  # Run this in its own terminal
+yarn start  # Run this in its own terminal
+```
 
 ## Testing
 
@@ -91,7 +101,7 @@ There are also these more specific ways of running tests:
 
 Xterm.js has a debug mode that allows you to view what's being evaluated by the terminal. To enable this mode, run the demo and execute the following in the console:
 
-```
+```js
 term._core.debug = true
 ```
 
