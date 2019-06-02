@@ -90,6 +90,22 @@ Tests are run using the following npm scripts:
 - `yarn test [pattern1 [pattern2...]]`: This runs both unit tests and the linter. Pass in specific patterns to run only a subset of tests.
 - `yarn test-api [--headless]`: This runs the API integration test, you must have the server server (`yarn start`) running to run these. Add `--headless` to run in headless mode.
 
+## Architecture
+
+### Layering
+
+The project is in the process of moving to a new layered architecture (https://github.com/xtermjs/xterm.js/issues/1507) where the project is split into 3 modules:
+
+- `common` - This is the lowest level module, it can run in either a browser or a node.js environment and does not depend on anything.
+- `browser` - This can run only in a browser environment and depends on `common`
+- `public` - This can run only in a browser environment and depends on `common` and `browser`. The purpose of this module is to provide the *public* API defined in [xterm.d.ts](https://github.com/xtermjs/xterm.js/blob/master/typings/xterm.d.ts).
+
+These 3 modules will have TypeScript's strict mode turned on when the transition is complete, reducing the chance we'll hit bugs related to non-strict TS. Any code outside of `common` and `browser` has yet to be moved to the new architecture.
+
+### Addons
+
+Addons built by the xterm.js team are located in this repository under the `addons/` folder. They are in their own separate folders and are treated as individual npm modules, but during development they leverage the dependencies in the [root-level package.json](https://github.com/xtermjs/xterm.js/blob/master/package.json) file.
+
 ## Enabling debug mode
 
 Xterm.js has a debug mode that allows you to view what's being evaluated by the terminal. To enable this mode, run the demo and execute the following in the console:
