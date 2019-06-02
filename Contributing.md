@@ -87,15 +87,8 @@ yarn start  # Run this in its own terminal
 
 Tests are run using the following npm scripts:
 
-- `yarn test`: This runs both unit tests and the linter
-- `yarn test-api`: This runs the API integration test, you must have the server server (`yarn start`) running to run these. Add `--headless` to run in headless mode.
-
-There are also these more specific ways of running tests:
-
-- `yarn test-suite <file>`: This runs all tests within a particular file, &lt;file&gt; is the test file name excluding the extension (eg. "Linkifier.test")
-- `yarn test-debug`: This runs unit tests with `--inspect-brk`, this can then be automatically debugged using [VS Code auto attach](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach-feature) or manually attached to by a debugger
-- `yarn test-coverage`: This runs all unit tests and produce a coverage report
-- `yarn lint`: This runs the linter only
+- `yarn test [pattern1 [pattern2...]]`: This runs both unit tests and the linter. Pass in specific patterns to run only a subset of tests.
+- `yarn test-api [--headless]`: This runs the API integration test, you must have the server server (`yarn start`) running to run these. Add `--headless` to run in headless mode.
 
 ## Enabling debug mode
 
