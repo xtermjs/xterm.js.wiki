@@ -12,15 +12,16 @@ As the date approaches the release notes need to be created. Here are the steps 
 3. Open the [pull requests page](https://github.com/xtermjs/xterm.js/pulls) and make sure that all recent pull requests have correct milestones attached to them as sometimes PRs get merged in without a milestone. While doing this, also check the referenced issues to make sure they are closed off and assigned to the milestone too.
 4. Open the pull requests page again and assign the release's milestone.
 5. Go through each of the PRs and make a line item under the heading that makes the most sense, use this format:
-
    > - <Description> (#issue) via @author
 6. Go through the release and merge similar issues where it makes sense. Typically do this for internal improvements as they're not as important for end users, or for PRs which were done as a series, for example:
-
    > - <Description> (#issue1, #issue2) via @author1, @author2
+7. Fill in compatible versions of addons in the release notes, see the following section on whether releases need to be done 
 
 ## Publishing the release
 
-First step is to [update the version number](https://github.com/xtermjs/xterm.js/blob/master/package.json) and submit a PR and make sure CI passes. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new version in the publish step of the `master` branch build.
+Now [update the `xterm` version number](https://github.com/xtermjs/xterm.js/blob/master/package.json). If there were any code changes to an addon made during this milestone, a stable release of the addon should be done. To do this bump the major or minor version of the addon's `package.json`.
+
+Use this branch to submit a PR and make sure CI passes. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new versions of the library and the addons in the publish step of the `master` branch build.
 
 Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
 
