@@ -10,14 +10,14 @@ This is a living document that outlines the team's high-level priorities for 201
 
 ## Building the fastest JS terminal
 
-- [ ] Finishing off improvements to the buffer https://github.com/xtermjs/xterm.js/issues/1920
+- [x] Finishing off improvements to the buffer https://github.com/xtermjs/xterm.js/issues/1920
 - [ ] Introduce a WebGL renderer addon https://github.com/xtermjs/xterm.js/pull/1790
 
 ## Providing a rich feature set
 
 - [ ] Add the ability to decorate ranges of text https://github.com/xtermjs/xterm.js/issues/1852
 - [ ] Provide different unicode definitions as addons https://github.com/xtermjs/xterm.js/issues/1709
-- [ ] Support true color https://github.com/xtermjs/xterm.js/issues/484
+- [x] Support true color https://github.com/xtermjs/xterm.js/issues/484
 
 ## Lowering the maintenance burden
 
