@@ -111,7 +111,7 @@ Addons built by the xterm.js team are located in this repository under the `addo
 Xterm.js has a debug mode that allows you to view what's being evaluated by the terminal. To enable this mode, run the demo and execute the following in the console:
 
 ```js
-term._core.debug = true
+term.setOption('logLevel', 'debug');
 ```
 
 Any data sent to the terminal should be output in the console.
