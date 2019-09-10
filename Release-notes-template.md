@@ -26,6 +26,13 @@ Compatible addon versions:
 ## 🛑 Breaking changes
 
 - ...
+   ```ts
+   // before x.y.z
+   ...
+   
+   // after x.y.z
+   ...
+   ```
 
 ## ⚠️ Deprecations
 
