@@ -9,6 +9,8 @@ Compatible addon versions:
 
 ## 🚀 Features
 
+- ... (#n) via @author
+
 ### 📦 API
 
 - ... (#n) via @author
