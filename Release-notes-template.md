@@ -1,12 +1,3 @@
-Compatible addon versions:
-
-- `xterm-addon-attach@...`
-- `xterm-addon-fit@...`
-- `xterm-addon-search@...`
-- `xterm-addon-ligatures@...`
-- `xterm-addon-web-links@...`
-- `xterm-addon-webgl@...`
-
 ## 🚀 Features
 
 - ... (#n) via @author
@@ -41,3 +32,14 @@ Compatible addon versions:
 ## 🎉 New real-world use cases
 
 - ... (#n) via @author
+
+---
+
+## 🤝 Compatible addon versions
+
+- `xterm-addon-attach@...`
+- `xterm-addon-fit@...`
+- `xterm-addon-search@...`
+- `xterm-addon-ligatures@...`
+- `xterm-addon-web-links@...`
+- `xterm-addon-webgl@...`
