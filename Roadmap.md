@@ -4,14 +4,14 @@ This is a living document that outlines the team's high-level priorities for 201
 
 - [ ] Finalize and ship the new Addons API https://github.com/xtermjs/xterm.js/issues/1128
 - [ ] New APIs
-  - [ ] Renderer (for WebGL renderer addon)
+  - ~~Renderer (for WebGL renderer addon)~~ We decided against this because the xterm.js team would likely be the only consumers
   - [ ] Buffer access (for search addon)
   - [ ] Unicode provider (for unicode addons)
 
 ## Building the fastest JS terminal
 
 - [x] Finishing off improvements to the buffer https://github.com/xtermjs/xterm.js/issues/1920
-- [ ] Introduce a WebGL renderer addon https://github.com/xtermjs/xterm.js/pull/1790
+- [x] Introduce a WebGL renderer addon https://github.com/xtermjs/xterm.js/pull/1790
 
 ## Providing a rich feature set
 
