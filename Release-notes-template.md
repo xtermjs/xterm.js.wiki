@@ -35,6 +35,10 @@
 
 ---
 
+## 📥 Addons
+
+### xterm-addon-...
+
 ## 🤝 Compatible addon versions
 
 - `xterm-addon-attach@...`
