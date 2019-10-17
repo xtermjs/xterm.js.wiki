@@ -47,7 +47,7 @@ Then branch that off:
 git checkout -b release/3.9
 ```
 
-Cherry pick changes that have already landed in master to that branch:
+Cherry pick (or PR) changes that have already landed in master to that branch:
 
 ```bash
 git cherry-pick <commit sha>
@@ -66,6 +66,6 @@ Push to the remote:
 git push --set-upstream origin release/3.9
 ```
 
-Once the branch is ready, [queue a manual build](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3) setting "Branch" to the branch name (eg. `release/3.9`). This should release automatically if the release branch is named correctly.
+Once the branch is ready, [queue a manual build](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3) setting the `FORCE_RELEASE` variable to `true`. This should release force a release off the branch.
 
 Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases) like in normal releases, by naming the release in the `x.y.z` format it should also create the version tag when the release is published.
