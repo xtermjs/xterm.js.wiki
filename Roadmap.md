@@ -6,6 +6,7 @@ This is a living document that outlines the team's high-level priorities for 201
 - [ ] New APIs
   - ~~Renderer (for WebGL renderer addon)~~ We decided against this because the xterm.js team would likely be the only consumers
   - [ ] Buffer access (for search addon)
+    - Update this is partially done, see https://github.com/xtermjs/xterm.js/pull/2369
   - [ ] Unicode provider (for unicode addons)
 
 ## Building the fastest JS terminal
