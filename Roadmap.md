@@ -2,7 +2,7 @@ This is a living document that outlines the team's high-level priorities for 201
 
 ## Improving the API
 
-- [ ] Finalize and ship the new Addons API https://github.com/xtermjs/xterm.js/issues/1128
+- [x] Finalize and ship the new Addons API https://github.com/xtermjs/xterm.js/issues/1128
 - [ ] New APIs
   - ~~Renderer (for WebGL renderer addon)~~ We decided against this because the xterm.js team would likely be the only consumers
   - [ ] Buffer access (for search addon)
@@ -21,6 +21,6 @@ This is a living document that outlines the team's high-level priorities for 201
 
 ## Lowering the maintenance burden
 
-- [ ] Automate the release process https://github.com/xtermjs/xterm.js/issues/1921
+- [x] Automate the release process https://github.com/xtermjs/xterm.js/issues/1921
 - [ ] Improve code separation with new layering model https://github.com/xtermjs/xterm.js/issues/1507
-- [ ] Enable TypeScript's `strictNullCheck` feature across the core codebase https://github.com/xtermjs/xterm.js/issues/1319
+- [ ] Enable TypeScript's strict mode across the whole codebase https://github.com/xtermjs/xterm.js/issues/1507
