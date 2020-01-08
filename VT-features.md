@@ -163,15 +163,13 @@ DECIC inserts `Ps` times blank columns at the cursor position for all lines with
 moving content to the right. Content at the right margin is lost.
 DECIC has no effect outside the scrolling margins.
 #### Erase In Display
-Supported param values:
-
+Supported param values:\
 | Ps | Effect                                                       |
 | -- | ------------------------------------------------------------ |
 | 0  | Erase from the cursor through the end of the viewport.       |
 | 1  | Erase from the beginning of the viewport through the cursor. |
 | 2  | Erase complete viewport.                                     |
 | 3  | Erase scrollback.                                            |
-
 #### Erase In Line
 Supported param values:
 
