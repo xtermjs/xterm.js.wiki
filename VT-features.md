@@ -164,19 +164,23 @@ moving content to the right. Content at the right margin is lost.
 DECIC has no effect outside the scrolling margins.
 #### Erase In Display
 Supported param values:
+
 | Ps | Effect                                                       |
 | -- | ------------------------------------------------------------ |
 | 0  | Erase from the cursor through the end of the viewport.       |
 | 1  | Erase from the beginning of the viewport through the cursor. |
 | 2  | Erase complete viewport.                                     |
 | 3  | Erase scrollback.                                            |
+
 #### Erase In Line
 Supported param values:
+
 | Ps | Effect                                                   |
 | -- | -------------------------------------------------------- |
 | 0  | Erase from the cursor through the end of the row.        |
 | 1  | Erase from the beginning of the line through the cursor. |
 | 2  | Erase complete line.                                     |
+
 #### Insert Line
 For every inserted line at the scroll top one line at the scroll bottom gets removed.
 The cursor is set to the first column.
@@ -202,6 +206,7 @@ are applied from in order from left to right. The changed attributes are applied
 characters received. If you move characters in the viewport by scrolling or any other means,
 then the attributes move with the characters.
 Supported param values by SGR:
+
 | Param     | Meaning                                                  | Status      |
 | --------- | -------------------------------------------------------- | ----------- |
 | 0         | Normal (default). Resets any other preceding SGR.        | supported   |
@@ -244,7 +249,9 @@ Supported param values by SGR:
 | 49        | Background color: Default (original).                    | supported   |
 | 90 - 97   | Bright foreground color (analogous to 30 -37).           | supported   |
 | 100 - 107 | Bright background color (analogous to 40 -47).           | supported   |
+
 Extended colors are supported for foreground (Ps=38) and background (Ps=48) as follows:
+
 | Ps + 1 | Meaning                                                                 | Status      |
 | ------ | ----------------------------------------------------------------------- | ----------- |
 | 0      | Implementation defined.                                                 | unsupported |
@@ -253,18 +260,22 @@ Extended colors are supported for foreground (Ps=38) and background (Ps=48) as f
 | 3      | CMY color.                                                              | unsupported |
 | 4      | CMYK color.                                                             | unsupported |
 | 5      | Indexed (256 colors), in the form `Ps ; 5 ; INDEX` or `Ps : 5 : INDEX`. | supported   |
+
 #### Tab Clear
 Clearing tabstops off the active row (Ps = 2, VT100) is currently not supported.
 #### Set Mode
 Supported param values by SM:
+
 | Param | Action                                 | Status      |
 | ----- | -------------------------------------- | ----------- |
 | 2     | Keyboard Action Mode (KAM). Always on. | unsupported |
 | 4     | Insert Mode (IRM).                     | supported   |
 | 12    | Send/receive (SRM). Always off.        | unsupported |
 | 20    | Automatic Newline (LNM). Always off.   | unsupported |
+
 #### DEC Private Set Mode
 Supported param values by DECSET:
+
 | param | Action                                                  | Status      |
 | ----- | ------------------------------------------------------- | ----------- |
 | 1     | Application Cursor Keys (DECCKM).                       | supported   |
@@ -289,16 +300,20 @@ Supported param values by DECSET:
 | 1048  | Save cursor as in DECSC.                                | supported   |
 | 1049  | Save cursor and switch to alternate buffer clearing it. | partly      |
 | 2004  | Set bracketed paste mode.                               | supported   |
+
 #### Reset Mode
 Supported param values by RM:
+
 | Param | Action                                 | Status      |
 | ----- | -------------------------------------- | ----------- |
 | 2     | Keyboard Action Mode (KAM). Always on. | unsupported |
 | 4     | Replace Mode (IRM). (default)          | supported   |
 | 12    | Send/receive (SRM). Always off.        | unsupported |
 | 20    | Normal Linefeed (LNM). Always off.     | unsupported |
+
 #### DEC Private Reset Mode
 Supported param values by DECRST:
+
 | param | Action                                                  | Status      |
 | ----- | ------------------------------------------------------- | ----------- |
 | 1     | Normal Cursor Keys (DECCKM).                            | supported   |
@@ -323,6 +338,7 @@ Supported param values by DECRST:
 | 1048  | Restore cursor as in DECRC.                             | supported   |
 | 1049  | Use Normal Screen Buffer and restore cursor.            | supported   |
 | 2004  | Reset bracketed paste mode.                             | supported   |
+
 #### Soft Terminal Reset
 There are two terminal reset sequences - RIS and DECSTR. While RIS performs almost a full terminal bootstrap,
 DECSTR only resets certain attributes. For most needs DECSTR should be sufficient.
@@ -361,6 +377,7 @@ DECDC has no effect outside the scrolling margins.
 Response is in the form `ESC P 1 $ r Pt ST` for valid requests, where `Pt` contains the corresponding CSI string,
 `ESC P 0 ST` for invalid requests.\
 Supported requests and responses:
+
 | Type                             | Request           | Response (`Pt`)    |
 | -------------------------------- | ----------------- | ------------------ |
 | Graphic Rendition (SGR)          | `DCS $ q m ST`    | always reporting `0m` (currently broken) |
