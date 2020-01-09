@@ -2,6 +2,7 @@
 
 
 
+
 ### TODO
 - improve table sorting:
   - sort C0/C1 in byte order
@@ -64,8 +65,10 @@ To denote the sequences the following tables use the same abbreviations as xterm
 #### Bell
 The behavior of the bell is further customizable with `ITerminalOptions.bellStyle`
 and `ITerminalOptions.bellSound`.
+
 #### Line Feed
 Scrolling is restricted to scroll margins and will only happen on the bottom line.
+
 
 
 
@@ -140,36 +143,47 @@ Scrolling is restricted to scroll margins and will only happen on the bottom lin
 #### Delete Character
 As characters are deleted, the remaining characters between the cursor and right margin move to the left.
 Character attributes move with the characters. The terminal adds blank characters at the right margin.
+
 #### Cursor Up
 If the cursor would pass the top scroll margin, it will stop there.
+
 #### Scroll Right
 SL moves the content of all lines within the scroll margins `Ps` times to the right.
 Content at the right margin is lost.
 SL has no effect outside of the scroll margins.
+
 #### Scroll Left
 SL moves the content of all lines within the scroll margins `Ps` times to the left.
 SL has no effect outside of the scroll margins.
+
 #### Insert Characters
 The ICH sequence inserts `Ps` blank characters. The cursor remains at the beginning of the blank characters.
 Text between the cursor and right margin moves to the right. Characters moved past the right margin are lost.
+
 #### Cursor Backward
 Same as CUU, additionally places the cursor at the first column.
+
 #### Cursor Down
 If the cursor would pass the bottom scroll margin, it will stop there.
+
 #### Cursor Next Line
 Same as CUD, additionally places the cursor at the first column.
+
 #### Insert Columns
 DECIC inserts `Ps` times blank columns at the cursor position for all lines with the scroll margins,
 moving content to the right. Content at the right margin is lost.
 DECIC has no effect outside the scrolling margins.
+
 #### Erase In Display
-Supported param values:\
+Supported param values:
+
 | Ps | Effect                                                       |
 | -- | ------------------------------------------------------------ |
 | 0  | Erase from the cursor through the end of the viewport.       |
 | 1  | Erase from the beginning of the viewport through the cursor. |
 | 2  | Erase complete viewport.                                     |
 | 3  | Erase scrollback.                                            |
+
 #### Erase In Line
 Supported param values:
 
@@ -183,26 +197,32 @@ Supported param values:
 For every inserted line at the scroll top one line at the scroll bottom gets removed.
 The cursor is set to the first column.
 IL has no effect if the cursor is outside the scroll margins.
+
 #### Delete Line
 For every deleted line at the scroll top one blank line at the scroll bottom gets appended.
 The cursor is set to the first column.
 DL has no effect if the cursor is outside the scroll margins.
+
 #### Cursor Position
 If ORIGIN mode is set, places the cursor to the absolute position within the scroll margins.
 If ORIGIN mode is not set, places the cursor to the absolute position within the viewport.
 Note that the coordinates are 1-based, thus the top left position starts at `1 ; 1`.
+
 #### Repeat Preceding Character
 REP repeats the previous character `Ps` times advancing the cursor, also wrapping if DECAWM is set.
-REP no effect if the sequence does not follow a printable ASCII character
+REP has no effect if the sequence does not follow a printable ASCII character
 (NOOP for any other sequence in between or NON ASCII characters).
+
 #### Erase Character
 ED erases `Ps` characters from current cursor position to the right.
 ED works inside or outside the scrolling margins.
+
 #### Select Graphic Rendition
 SGR selects one or more character attributes at the same time. Multiple params (up to 32)
 are applied from in order from left to right. The changed attributes are applied to all new
 characters received. If you move characters in the viewport by scrolling or any other means,
 then the attributes move with the characters.
+
 Supported param values by SGR:
 
 | Param     | Meaning                                                  | Status      |
@@ -250,17 +270,18 @@ Supported param values by SGR:
 
 Extended colors are supported for foreground (Ps=38) and background (Ps=48) as follows:
 
-| Ps + 1 | Meaning                                                                 | Status      |
-| ------ | ----------------------------------------------------------------------- | ----------- |
-| 0      | Implementation defined.                                                 | unsupported |
-| 1      | Transparent.                                                            | unsupported |
-| 2      | RGB color, in the form `Ps ; 2 ; R ; G ; B` or `Ps : 2 : : R : G : B`.  | supported   |
-| 3      | CMY color.                                                              | unsupported |
-| 4      | CMYK color.                                                             | unsupported |
-| 5      | Indexed (256 colors), in the form `Ps ; 5 ; INDEX` or `Ps : 5 : INDEX`. | supported   |
+| Ps + 1 | Meaning                                                       | Status      |
+| ------ | ------------------------------------------------------------- | ----------- |
+| 0      | Implementation defined.                                       | unsupported |
+| 1      | Transparent.                                                  | unsupported |
+| 2      | RGB color as `Ps ; 2 ; R ; G ; B` or `Ps : 2 : : R : G : B`.  | supported   |
+| 3      | CMY color.                                                    | unsupported |
+| 4      | CMYK color.                                                   | unsupported |
+| 5      | Indexed (256 colors) as `Ps ; 5 ; INDEX` or `Ps : 5 : INDEX`. | supported   |
 
 #### Tab Clear
 Clearing tabstops off the active row (Ps = 2, VT100) is currently not supported.
+
 #### Set Mode
 Supported param values by SM:
 
@@ -340,12 +361,14 @@ Supported param values by DECRST:
 #### Soft Terminal Reset
 There are two terminal reset sequences - RIS and DECSTR. While RIS performs almost a full terminal bootstrap,
 DECSTR only resets certain attributes. For most needs DECSTR should be sufficient.
-Attributes reset to default values:
+
+The following terminal attributes are reset to default values:
 - cursor is reset (default = visible, home position)
 - IRM is reset (dafault = false)
 - scroll margins are reset (default = viewport size)
 - erase attributes are reset to default
 - charsets are reset
+
 #### Set Cursor Style
 Supported cursor styles:
  - empty, 0 or 1: steady block
@@ -354,10 +377,12 @@ Supported cursor styles:
  - 4: blink underline
  - 5: steady bar
  - 6: blink bar
+
 #### Delete Columns
 DECDC deletes `Ps` times columns at the cursor position for all lines with the scroll margins,
 moving content to the left. Blank columns are added at the right margin.
 DECDC has no effect outside the scrolling margins.
+
 
 
 
@@ -373,16 +398,18 @@ DECDC has no effect outside the scrolling margins.
 
 #### Request Selection or Setting
 Response is in the form `ESC P 1 $ r Pt ST` for valid requests, where `Pt` contains the corresponding CSI string,
-`ESC P 0 ST` for invalid requests.\
+`ESC P 0 ST` for invalid requests.
+
 Supported requests and responses:
 
-| Type                             | Request           | Response (`Pt`)    |
-| -------------------------------- | ----------------- | ------------------ |
-| Graphic Rendition (SGR)          | `DCS $ q m ST`    | always reporting `0m` (currently broken) |
-| Top and Bottom Margins (DECSTBM) | `DCS $ q r ST`    | `Ptop ; Pbottom r` |
-| Cursor Style (DECSCUSR)          | `DCS $ q SP q ST` | `Pstyle SP q`      |
-| Protection Attribute (DECSCA)    | `DCS $ q " q ST`  | always reporting `0 " q` (DECSCA is unsupported) |
+| Type                             | Request           | Response (`Pt`)                                       |
+| -------------------------------- | ----------------- | ----------------------------------------------------- |
+| Graphic Rendition (SGR)          | `DCS $ q m ST`    | always reporting `0m` (currently broken)              |
+| Top and Bottom Margins (DECSTBM) | `DCS $ q r ST`    | `Ps ; Ps r`                                           |
+| Cursor Style (DECSCUSR)          | `DCS $ q SP q ST` | `Ps SP q`                                             |
+| Protection Attribute (DECSCA)    | `DCS $ q " q ST`  | always reporting `0 " q` (DECSCA is unsupported)      |
 | Conformance Level (DECSCL)       | `DCS $ q " p ST`  | always reporting `61 ; 1 " p` (DECSCL is unsupported) |
+
 
 
 
@@ -417,5 +444,9 @@ Supported requests and responses:
 
 #### Set Windows Title and Icon Name
 Icon name is not supported. For Window Title see below.
+
 #### Set Windows Title
 xterm.js does not manipulate the title directly, instead exposes changes via the event `Terminal.onTitleChange`.
+
+
+
