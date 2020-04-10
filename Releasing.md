@@ -19,7 +19,7 @@ As the date approaches the release notes need to be created. Here are the steps 
 
 ## Publishing the release
 
-Now [update the `xterm` version number](https://github.com/xtermjs/xterm.js/blob/master/package.json). If there were any code changes to an addon made during this milestone, a minor release of the addon should be done. To do this bump the major or minor version of the addon's `package.json`.
+Now [update the `xterm` version number](https://github.com/xtermjs/xterm.js/blob/master/package.json). If there were any code changes to an addon made during this milestone, a minor release of the addon should be done. To do this just bump the version of the addon's `package.json` and CI will trigger the release. For easy checking of whether there's a change needing a release compare the previous release's branch to master [like this](https://github.com/xtermjs/xterm.js/compare/4.4.0...master).
 
 Use this branch to submit a PR and make sure CI passes. Once merged [Azure Pipelines](https://dev.azure.com/xtermjs/xterm.js/_build?definitionId=3&_a=summary) should release the new versions of the library and the addons in the publish step of the `master` branch build.
 
