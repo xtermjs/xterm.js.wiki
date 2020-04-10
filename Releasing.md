@@ -8,7 +8,7 @@ xterm.js is released approximately once a month. As the release date approaches 
 As the date approaches the release notes need to be created. Here are the steps for this:
 
 1. Go to the [releases page](https://github.com/xtermjs/xterm.js/releases) and create a new draft.
-2. Copy the headers from a recent release.
+2. Copy the content of the [release notes template](https://github.com/xtermjs/xterm.js/wiki/Release-notes-template) into the new release draft.
 3. Open the [pull requests page](https://github.com/xtermjs/xterm.js/pulls) and make sure that all recent pull requests have correct milestones attached to them as sometimes PRs get merged in without a milestone. While doing this, also check the referenced issues to make sure they are closed off and assigned to the milestone too.
 4. Open the pull requests page again and assign the release's milestone.
 5. Go through each of the PRs and make a line item under the heading that makes the most sense, use this format:
