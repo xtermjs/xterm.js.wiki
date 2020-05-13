@@ -43,8 +43,10 @@
 
 - `xterm-addon-attach@...`
 - `xterm-addon-fit@...`
-- `xterm-addon-search@...`
 - `xterm-addon-ligatures@...`
+- `xterm-addon-search@...`
+- `xterm-addon-serialize@...`
+- `xterm-addon-unicode11@...`
 - `xterm-addon-web-links@...`
 - `xterm-addon-webgl@...`
 
