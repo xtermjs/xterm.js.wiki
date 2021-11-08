@@ -35,6 +35,8 @@ For every major and minor version the website should also be updated. To do this
 
 After publishing the build can be verified easily using the [electron example](https://github.com/Microsoft/node-pty/tree/master/examples/electron) in node-pty. Just clone that, update the dependency and run the project.
 
+Once verified, close out the milestone (which should have 0 open issues).
+
 ## Patch releases
 
 In order to do a patch release you will need to checkout the released tag that you're releasing from:
