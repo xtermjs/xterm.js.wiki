@@ -72,13 +72,46 @@ Tests are run using the following npm scripts:
 
 ### Layering
 
-The project is in the process of moving to a new layered architecture (https://github.com/xtermjs/xterm.js/issues/1507) where the project is split into 3 modules:
+The project uses a layered architecture similar to [VS Code's](https://github.com/microsoft/vscode/wiki/Source-Code-Organization#layers) where the project is split into 3 modules:
 
-- `common` - This is the lowest level module, it can run in either a browser or a node.js environment and does not depend on anything.
-- `browser` - This can run only in a browser environment and depends on `common`
-- `public` - This can run only in a browser environment and depends on `common` and `browser`. The purpose of this module is to provide the *public* API defined in [xterm.d.ts](https://github.com/xtermjs/xterm.js/blob/master/typings/xterm.d.ts).
+- `common`: The lowest level module, it can run in either a browser or a node.js environment and does not depend on anything.
+- `browser`: Can run only in a browser environment and depends on `common`, the `public` directory contains the API for `xterm`
+- `headless`: Depends on `common`, the `public` directory contains the API for `xterm-headless`
 
-These 3 modules will have TypeScript's strict mode turned on when the transition is complete, reducing the chance we'll hit bugs related to non-strict TS. Any code outside of `common` and `browser` has yet to be moved to the new architecture.
+Any `public` directory contains code that implements the _public API_, for example [`browser/public/Terminal.ts`](https://github.com/xtermjs/xterm.js/blob/master/src/browser/public/Terminal.ts) implements an API façade by wrapping internal objects from `browser` and `common` the wraps the objects in `browser`. It is not recommended for any xterm.js embedder to touch the internal objects (_private API_) as what they do and whether they even exist is not guaranteed and could change, even across patch versions.
+
+### Dependency injection
+
+Dependency injection in xterm.js is implemented using a simplified version of that used in VS Code. To use it decorations are used, here is an example of injecting `IBufferService` into a constructor:
+
+```ts
+class Example {
+  constructor(
+    @IBufferService bufferService: IBufferService
+  ) {
+  }
+}
+```
+
+In order for DI to work this class must be created using the `IInstantiationService`:
+
+```ts
+const example = instantiationService.createInstance(Example);
+```
+
+To implement a new service it must contain a `serviceBrand` property and then be registered to the `IInstantiationService`:
+
+```ts
+interface IExampleService {
+  serviceBrand: undefined;
+}
+class ExampleServiceImpl implements IExampleService {
+  public serviceBrand: undefined;
+}
+
+const exampleServiceImpl = new ExampleServiceImpl();
+this._instantiationService.setService(IExampleService, exampleServiceImpl);
+```
 
 ### Addons
 
