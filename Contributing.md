@@ -14,6 +14,7 @@ First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then r
 
 ```bash
 yarn
+yarn setup
 yarn start      # Run this in its own terminal
 yarn run watch  # Run this in its own terminal
 ```
@@ -26,6 +27,7 @@ First, ensure [node-gyp](https://github.com/nodejs/node-gyp) is installed and co
 
 ```bash
 yarn
+yarn setup
 yarn start      # Run this in its own terminal
 yarn run watch  # Run this in its own terminal
 ```
@@ -40,6 +42,7 @@ If you have Docker and VS Code installed you can open an xterm.js development co
 
 ```bash
 yarn
+yarn setup
 yarn watch  # Run this in its own terminal
 yarn start  # Run this in its own terminal
 ```
@@ -65,7 +68,7 @@ Then open http://0.0.0.0:3000 in a web browser to access the demo.
 
 Tests are run using the following npm scripts:
 
-- `yarn test [pattern1 [pattern2...]]`: This runs both unit tests and the linter. Pass in specific patterns to run only a subset of tests.
+- `yarn test-unit [pattern1 [pattern2...]]`: This runs the unit tests. Pass in specific patterns to run only a subset of tests.
 - `yarn test-api [--headless]`: This runs the API integration test, you must have the server server (`yarn start`) running to run these. Add `--headless` to run in headless mode.
 
 ## Architecture
