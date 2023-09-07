@@ -41,14 +41,18 @@
 
 ## 🤝 Compatible addon versions
 
-- `xterm-addon-attach@...`
-- `xterm-addon-fit@...`
-- `xterm-addon-ligatures@...`
-- `xterm-addon-search@...`
-- `xterm-addon-serialize@...`
-- `xterm-addon-unicode11@...`
-- `xterm-addon-web-links@...`
-- `xterm-addon-webgl@...`
+| Addon | Version
+| --- | ---
+| `xterm-addon-attach` | `x.y.z`
+| `xterm-addon-canvas` | `x.y.z`
+| `xterm-addon-fit` | `x.y.z`
+| `xterm-addon-image` | `x.y.z`
+| `xterm-addon-ligatures` | `x.y.z`
+| `xterm-addon-search` | `x.y.z`
+| `xterm-addon-serialize` | `x.y.z`
+| `xterm-addon-unicode11` | `x.y.z`
+| `xterm-addon-web-links` | `x.y.z`
+| `xterm-addon-webgl` | `x.y.z`
 
 ---
 
