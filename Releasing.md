@@ -29,7 +29,7 @@ Now publish the [GitHub release](https://github.com/xtermjs/xterm.js/releases), 
 
 *This step was automated by [xtermjs/xterm.js#2482](https://github.com/xtermjs/xterm.js/pull/2482) but is currently broken [xtermjs/xterm.js#2606](https://github.com/xtermjs/xterm.js/issues/2606)*
 
-For every major and minor version the website should also be updated. To do this fork and clone [xtermjs/xtermjs.org](https://github.com/xtermjs/xtermjs.org) then update the docs as described in the readme and do a PR with the changes. Merging the PR will deploy the website.
+For every major and minor version the website should also be updated. To do this, trigger [this workflow](https://github.com/xtermjs/xtermjs.org/actions/workflows/update-docs.yml) manually which will create a PR with the latest changes included. Merging the PR will deploy the website.
 
 ## Verifying after publish
 
