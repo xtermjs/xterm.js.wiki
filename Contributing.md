@@ -4,65 +4,42 @@ To contribute either code, documentation or issues to xterm.js please read the [
 
 ## Running the Demo
 
-The xterm.js repo contains a barebones demo implementation, designed for the development and evaluation of the library only. Note that exposing the demo to the public as is would introduce security risks for the host.
+> ⚠️ The xterm.js repo contains a barebones demo implementation, designed for the development and evaluation of the library only. Note that exposing the demo to the public as is would introduce security risks for the host.
 
-Below you can find instructions on how to run the demo on different platforms. We recommend using [Yarn](https://yarnpkg.com/lang/en/) to make sure the dependencies are installed correctly but npm should work most of the time. You will also need variable dependencies for the [node-pty](https://github.com/Microsoft/node-pty) dependency like python and make, see [detailed instructions here](https://github.com/Microsoft/node-pty#dependencies).
+### Prerequisites
 
-### Linux or macOS
+- Linux and macOS
+    - [Yarn](https://yarnpkg.com/lang/en/)
+    - A C++ compiler such as GCC-C++ or Clang - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
+- Windows
+    - [Yarn](https://yarnpkg.com/lang/en/)
+    - node-gyp must be is installed and configured correctly - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
+    - ⚠️ Do not use ConEmu, as it seems to break the demo for some reason
+- [Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
+    - [Docker](https://www.docker.com/)
+    - [VS Code](https://code.visualstudio.com/)
+    - [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
-First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
+### Building
 
-```bash
-yarn
-yarn setup
-yarn start      # Run this in its own terminal
-yarn run watch  # Run this in its own terminal
+Building the demo involves several watch scripts each run in _separate terminals_. If you're using [VS Code](https://code.visualstudio.com/) there is a build task setup such that <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>b</kbd> will run all the tasks for you.
+
+```sh
+# Compiles core, all addons and integration tests to out-esbuild/, this also
+# bundles non-minified versions core and addons to lib/
+yarn run esbuild-watch
+
+# Verify typescript types (since esbuild does not do this) and outputs to out/
+yarn run tsc-watch
+
+# Bundles the demo
+yarn run esbuild-demo-watch
+
+# Runs the demo server
+yarn start
 ```
 
-Then open http://127.0.0.1:3000 in a web browser to access the demo.
-
-### Windows
-
-First, ensure [node-gyp](https://github.com/nodejs/node-gyp) is installed and configured correctly, then run the following commands in your terminal:
-
-```bash
-yarn
-yarn setup
-yarn start      # Run this in its own terminal
-yarn run watch  # Run this in its own terminal
-```
-
-Then open http://127.0.0.1:3000 in a web browser to access the demo.
-
-*Note: Do not use ConEmu, as it seems to break the demo for some reason.*
-
-### Development Container
-
-If you have Docker and VS Code installed you can open an xterm.js development container without needing to install node and the other build dependencies, just install the [Remote Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers), open the folder and then reopen the folder via the notification. Once the window is initialized run the following in the integrated terminal:
-
-```bash
-yarn
-yarn setup
-yarn watch  # Run this in its own terminal
-yarn start  # Run this in its own terminal
-```
-
-### SourceLair
-
-SourceLair will run the demo and builder in parallel automatically. Just make sure to choose the "Node.js" project type, when cloning the xterm.js repo (or just use this shortcut; https://lair.io/xtermjs/xtermjs).
-
-Then open your project's [Public URL](https://help.sourcelair.com/projects/the-public-url/) to access the demo.
-
-### Foreman (or other Procfile runner)
-
-First, be sure that a C++ compiler such as GCC-C++ or Clang is installed, then run the following commands in your terminal:
-
-```bash
-yarn
-foreman start  # Replace foreman with "honcho", "forego" etc. depending on your runner
-```
-
-Then open http://0.0.0.0:3000 in a web browser to access the demo.
+If these all run successfully, you should be able to access the demo at http://127.0.0.1:3000
 
 ## Testing
 
@@ -120,7 +97,7 @@ Any `public` directory contains code that implements the _public API_, for examp
 
 ### Dependency injection
 
-Dependency injection in xterm.js is implemented using a simplified version of that used in VS Code. To use it decorations are used, here is an example of injecting `IBufferService` into a constructor:
+Dependency injection (DI) in xterm.js is implemented using a simplified version of [that used in VS Code](https://github.com/microsoft/vscode/wiki/Source-Code-Organization#dependency-injection). To use it decorations are used, here is an example of injecting `IBufferService` into a constructor:
 
 ```ts
 class Example {
@@ -153,7 +130,13 @@ this._instantiationService.setService(IExampleService, exampleServiceImpl);
 
 ### Addons
 
-Addons built by the xterm.js team are located in this repository under the `addons/` folder. They are in their own separate folders and are treated as individual npm modules, but during development they leverage the dependencies in the [root-level package.json](https://github.com/xtermjs/xterm.js/blob/master/package.json) file.
+Several addons are built by the xterm.js team are located in this repository under the [`addons/` folder](https://github.com/xtermjs/xterm.js/tree/master/addons). They are in their own separate folders and are treated as individual npm modules, but during development they leverage the dependencies in the [root-level package.json](https://github.com/xtermjs/xterm.js/blob/master/package.json) file.
+
+### Build system
+
+Here is a diagram that shows the flow and depenendencies of the build system used in the [Building section](#building):
+
+TODO@Tyriar
 
 ## Enabling debug mode
 
