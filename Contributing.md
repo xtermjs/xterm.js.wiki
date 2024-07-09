@@ -136,7 +136,7 @@ Several addons are built by the xterm.js team are located in this repository und
 
 Here is a diagram that shows the flow and depenendencies of the build system used in the [Building section](#building):
 
-TODO@Tyriar
+<img width="1953" alt="build-flow" src="https://github.com/user-attachments/assets/68fdc063-4e37-4612-b14b-127f43927129">
 
 ## Enabling debug mode
 
