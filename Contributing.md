@@ -22,6 +22,13 @@ To contribute either code, documentation or issues to xterm.js please read the [
 
 ### Building
 
+The first step is to install dependencies:
+
+```sh
+yarn
+yarn setup
+```
+
 Building the demo involves several watch scripts each run in _separate terminals_. If you're using [VS Code](https://code.visualstudio.com/) there is a build task setup such that <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>b</kbd> will run all the tasks for you.
 
 ```sh
