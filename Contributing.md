@@ -14,10 +14,12 @@ To contribute either code, documentation or issues to xterm.js please read the [
 - Windows
     - node-gyp must be is installed and configured correctly - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
     - ⚠️ Do not use ConEmu, as it seems to break the demo for some reason
-- [Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
-    - [Docker](https://www.docker.com/)
-    - [VS Code](https://code.visualstudio.com/)
-    - [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+
+If building with a [Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container):
+
+- [Docker](https://www.docker.com/)
+- [VS Code](https://code.visualstudio.com/)
+- [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
 ### Building
 
