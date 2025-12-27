@@ -9,10 +9,10 @@ To contribute either code, documentation or issues to xterm.js please read the [
 ### Prerequisites
 
 - Linux and macOS
-    - [Yarn](https://yarnpkg.com/lang/en/)
+    - Node.js 22+
     - A C++ compiler such as GCC-C++ or Clang - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
 - Windows
-    - [Yarn](https://yarnpkg.com/lang/en/)
+    - Node.js 22+
     - node-gyp must be is installed and configured correctly - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
     - ⚠️ Do not use ConEmu, as it seems to break the demo for some reason
 - [Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
@@ -25,8 +25,8 @@ To contribute either code, documentation or issues to xterm.js please read the [
 The first step is to install dependencies:
 
 ```sh
-yarn
-yarn setup
+npm ci
+npm run setup
 ```
 
 Building the demo involves several watch scripts each run in _separate terminals_. If you're using [VS Code](https://code.visualstudio.com/) there is a build task setup such that <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>b</kbd> will run all the tasks for you.
@@ -34,16 +34,16 @@ Building the demo involves several watch scripts each run in _separate terminals
 ```sh
 # Compiles core, all addons and integration tests to out-esbuild/, this also
 # bundles non-minified versions core and addons to lib/
-yarn run esbuild-watch
+npm run esbuild-watch
 
 # Verify typescript types (since esbuild does not do this) and outputs to out/
-yarn run tsc-watch
+npm run tsc-watch
 
 # Bundles the demo
-yarn run esbuild-demo-watch
+npm run esbuild-demo-watch
 
 # Runs the demo server
-yarn start
+npm start
 ```
 
 If these all run successfully, you should be able to access the demo at http://127.0.0.1:3000
@@ -56,19 +56,19 @@ Unit tests are run with `yarn test-unit`:
 
 ```sh
 # All unit tests
-yarn test-unit
+npm run test-unit
 
 # Absolute file path
-yarn test-unit out-esbuild/browser/Terminal.test.js
+npm run test-unit out-esbuild/browser/Terminal.test.js
 
 # Filter by wildcard
-yarn test-unit out-esbuild/**/Terminal.test.js
+npm run test-unit out-esbuild/**/Terminal.test.js
 
 # Specific addon unit tests tests
-yarn test-unit addons/addon-image/out-esbuild/*.test.js
+npm run test-unit addons/addon-image/out-esbuild/*.test.js
 
 # Multiple files
-yarn test-unit out-esbuild/**/Terminal.test.js out-esbuild/**/InputHandler.test.js
+npm run test-unit out-esbuild/**/Terminal.test.js out-esbuild/**/InputHandler.test.js
 ```
 
 These use mocha to run all `.test.js` files within the esbuild output (`out-esbuild/`).
@@ -79,13 +79,13 @@ Integration tests are run with `yarn test-integration`:
 
 ```sh
 # All integration tests
-yarn test-integration
+npm run test-integration
 
 # Core integration tests
-yarn test-integration --suite=core
+npm run test-integration --suite=core
 
 # Specific addon integration tests
-yarn test-integration --suite=addon-search
+npm run test-integration --suite=addon-search
 ```
 
 These use `@playwright/test` to run all tests within the esbuild test output (`out-esbuild-test/`).
