@@ -30,21 +30,10 @@ npm ci
 npm run setup
 ```
 
-Building the demo involves several watch scripts each run in _separate terminals_. If you're using [VS Code](https://code.visualstudio.com/) there is a build task setup such that <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>b</kbd> will run all the tasks for you.
+Then build all sources and launch the demo (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>b</kbd> in [VS Code](https://code.visualstudio.com/)):
 
 ```sh
-# Compiles core, all addons and integration tests to out-esbuild/, this also
-# bundles non-minified versions core and addons to lib/
-npm run esbuild-watch
-
-# Verify typescript types (since esbuild does not do this) and outputs to out/
-npm run tsc-watch
-
-# Bundles the demo
-npm run esbuild-demo-watch
-
-# Runs the demo server
-npm start
+npm run dev
 ```
 
 If these all run successfully, you should be able to access the demo at http://127.0.0.1:3000
