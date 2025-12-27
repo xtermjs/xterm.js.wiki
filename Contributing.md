@@ -8,11 +8,10 @@ To contribute either code, documentation or issues to xterm.js please read the [
 
 ### Prerequisites
 
+- Node.js 22+
 - Linux and macOS
-    - Node.js 22+
     - A C++ compiler such as GCC-C++ or Clang - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
 - Windows
-    - Node.js 22+
     - node-gyp must be is installed and configured correctly - see [node-pty's dependency instructions](https://github.com/Microsoft/node-pty#dependencies)
     - ⚠️ Do not use ConEmu, as it seems to break the demo for some reason
 - [Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
