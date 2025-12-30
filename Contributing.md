@@ -4,8 +4,6 @@ To contribute either code, documentation or issues to xterm.js please read the [
 
 ## Running the Demo
 
-> ⚠️ The xterm.js repo contains a barebones demo implementation, designed for the development and evaluation of the library only. Note that exposing the demo to the public as is would introduce security risks for the host.
-
 ### Prerequisites
 
 - Node.js 22+
@@ -37,6 +35,9 @@ npm run dev
 ```
 
 If these all run successfully, you should be able to access the demo at http://127.0.0.1:3000
+
+> ![WARNING]
+> The demo is designed for the development and evaluation of the library only. Exposing the demo to the public as is would introduce security risks for the host.
 
 ## Testing
 
